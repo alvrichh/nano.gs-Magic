@@ -278,8 +278,7 @@
         <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@nanogs.magic" data-unique-id="nanogs.magic" data-embed-type="creator" style="max-width:780px;min-width:288px">
           <section class="tiktok-fallback">
             <img src="./assets/logo.png" alt="">
-            Cargando los vídeos de <a href="https://www.tiktok.com/@nanogs.magic?refer=creator_embed" target="_blank" rel="noreferrer">@nanogs.magic</a>…<br>
-            Si no aparecen, ábrelos directamente en TikTok.
+            <span id="ttStatus">Cargando los vídeos de <a href="https://www.tiktok.com/@nanogs.magic?refer=creator_embed" target="_blank" rel="noreferrer">@nanogs.magic</a>…</span>
           </section>
         </blockquote>
       </div>
@@ -424,6 +423,12 @@
     const tt = document.createElement('script');
     tt.async = true; tt.src = 'https://www.tiktok.com/embed.js';
     addEventListener('load', () => document.body.append(tt));
+    // If TikTok's player never shows up (blocked, region, offline), swap the "loading" line for a clear button.
+    addEventListener('load', () => setTimeout(() => {
+      if (document.querySelector('.tiktok-wrap iframe')) return;
+      const st = document.getElementById('ttStatus');
+      if (st) st.innerHTML = 'Los vídeos se ven mejor en TikTok.<br><br><a class="pill-link" href="https://www.tiktok.com/@nanogs.magic" target="_blank" rel="noreferrer">Ver vídeos de @nanogs.magic ↗</a>';
+    }, 9000));
 
     // Split the manifesto into words for the scroll-guided reveal.
     const manifesto = document.getElementById('manifesto');

@@ -108,8 +108,9 @@
     .pill-link{display:inline-block;border:1px solid #fff;border-radius:999px;padding:12px 28px;text-decoration:none;
       font-size:.72rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;transition:background .3s,color .3s,border-color .3s}
     .pill-link:hover{background:var(--red);border-color:var(--red);color:#fff}
-    .tiktok-wrap{position:relative;border:1px solid #222;background:var(--coal);padding:clamp(10px,2vw,24px);min-height:520px;
+    .tiktok-wrap{position:relative;border:1px solid #222;background:var(--coal);padding:clamp(10px,2vw,24px);min-height:420px;
       display:grid;place-items:center}
+    .tiktok-wrap:has(iframe){min-height:0;padding:0;border:0;background:transparent}
     .tiktok-wrap .tiktok-embed{margin:0 auto!important;width:100%;max-width:780px!important}
     .tiktok-fallback{text-align:center;color:var(--smoke);line-height:1.7}
     .tiktok-fallback img{width:120px;height:120px;border-radius:50%;margin:0 auto 18px}
@@ -128,8 +129,11 @@
     .card .meta{position:absolute;top:20px;left:22px;right:22px;display:flex;justify-content:space-between;z-index:2;
       font-size:.72rem;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#bbb}
     .cards-2{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+    .cards-2 .card{width:100%;margin:34px 0 0}
     @media(max-width:820px){.cards-2{grid-template-columns:1fr;gap:0}}
-    .card.logo-card img{object-fit:contain;padding:8%;background:#000}
+    .card.logo-card img{object-fit:contain;padding:8% 8% 30%;background:#000;opacity:.9;filter:none}
+    .card.logo-card.red img{background:radial-gradient(circle at 50% 35%,var(--red),var(--blood) 70%)}
+    @media(max-width:820px){.cards-2 .card{height:min(52vh,420px)}.cards-2 .card.logo-card img{padding:8% 8% 40%}}
 
     /* ===== black → ash, manifesto ===== */
     .fade-to-ash{height:40vh;background:linear-gradient(180deg,#000 0%,var(--ash) 100%)}
@@ -283,8 +287,8 @@
         </blockquote>
       </div>
       <div class="cards-2">
-        <a class="card" href="https://www.tiktok.com/@nanogs.magic" target="_blank" rel="noreferrer">
-          <img src="./assets/nano-chair.jpg" alt="" loading="lazy">
+        <a class="card logo-card red" href="https://www.tiktok.com/@nanogs.magic" target="_blank" rel="noreferrer">
+          <img src="./assets/logo.png" alt="" loading="lazy">
           <div class="meta"><span>TikTok</span><span>Trucos</span></div>
           <div class="card-ui"><h3>TikTok</h3><span class="view">Ver vídeos</span></div>
         </a>
